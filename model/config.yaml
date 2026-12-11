@@ -1,0 +1,88 @@
+gpu_id: '0'
+log_wandb: False
+seed: 42
+hidden_size: 64                 
+
+# for yelp
+memory_depth : 1
+n_persistent: 2            
+window_size: 12
+
+# auxiliary
+memory_variant: 'MAG'
+num_layers: 1                   
+n_heads: 2
+dropout_prob: 0.5         
+mem_dropout: 0.0          
+conv_kernel_size: 3       
+conv_use_pointwise: True  
+n_long_tokens: 2           
+test_time_update: True     
+meta_backprop: True        
+truncate_windows: 0        
+ttu_chunk_len: 32
+mem_read_chunk_len: 64   
+
+loss_type: 'CE'
+
+# dataset settings
+######################################################
+#                       Amazon                       #
+######################################################
+# dataset: Amazon_Sports_and_Outdoors
+# dataset: Amazon_Fashion
+
+# MAX_ITEM_LIST_LENGTH: 50
+# field_separator: "\t"
+# seq_separator: " " 
+# USER_ID_FIELD: user_id 
+# ITEM_ID_FIELD: item_id 
+# RATING_FIELD: rating 
+# TIME_FIELD: timestamp 
+# load_col:
+#     inter: [user_id, item_id, rating, timestamp]
+# NEG_PREFIX: neg_ 
+# LABEL_FIELD: label 
+# ITEM_LIST_LENGTH_FIELD: item_length 
+# LIST_SUFFIX: _list 
+# POSITION_FIELD: position_id 
+# user_inter_num_interval: "[3,inf)" # 5-200 for sports  3-inf for fashion
+# item_inter_num_interval: "[3,inf)"
+
+
+
+######################################################
+#                       Yelp                         #
+######################################################
+dataset: yelp
+MAX_ITEM_LIST_LENGTH: 50
+
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+TIME_FIELD: timestamp
+RATING_FIELD: rating
+
+load_col:
+  inter: [user_id, item_id, rating, timestamp]
+
+user_inter_num_interval: "[5,100)"
+item_inter_num_interval: "[5,100)"
+
+
+# training settings
+epochs: 200
+train_batch_size: 2048 
+learner: adam
+learning_rate: 0.001
+eval_step: 1
+stopping_step: 10
+train_neg_sample_args: ~
+
+#eval_neg_sample_num: 100
+
+# evalution settings
+metrics: ['Hit', 'NDCG']
+valid_metric: NDCG@10
+eval_batch_size: 2048
+weight_decay: 0.0
+topk: [5, 10]
